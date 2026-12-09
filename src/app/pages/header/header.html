@@ -23,8 +23,7 @@
     <nav class="main-nav" aria-label="Main navigation">
       <a [routerLink]="['/']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ 'home' | translate }}</a>
       <a [routerLink]="['/properties']" routerLinkActive="active">{{ 'properties' | translate }}</a>
-      <!-- <a href="/buy">{{ 'buy' | translate }}</a>
-      <a href="/sell">{{ 'sell' | translate }}</a> -->
+      <a [routerLink] = "['/sell-property']" routerLinkActive="active">{{ 'sell' | translate }}</a>
       <a [routerLink]="['/about-us']" routerLinkActive="active">{{ 'about' | translate }}</a>
       <a [routerLink]="['/contact']" routerLinkActive="active">{{ 'contact' | translate }}</a>
     </nav>

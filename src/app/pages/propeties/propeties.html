@@ -1,9 +1,9 @@
 <main class="properties-page">
   <section class="properties-hero" aria-labelledby="properties-title">
     <div class="properties-hero-copy">
-      <p class="eyebrow"><span></span>{{ 'propertiesEyebrow' | translate }}</p>
-      <h1 id="properties-title">{{ 'propertiesTitle' | translate }}</h1>
-      <p>{{ 'propertiesIntro' | translate }}</p>
+      <p class="eyebrow"><span></span>{{ 'landListingsEyebrow' | translate }}</p>
+      <h1 id="properties-title">{{ 'landListingsTitle' | translate }}</h1>
+      <p>{{ 'landListingsIntro' | translate }}</p>
     </div>
   </section>
 
@@ -11,8 +11,8 @@
     <div class="listings-heading">
       <div>
         <p class="section-kicker">{{ 'curatedCollection' | translate }}</p>
-        <h2 id="listings-title">{{ 'availableProperties' | translate }}</h2>
-        <p class="listing-count">{{ filteredListings().length }} {{ 'propertiesFound' | translate }}</p>
+        <h2 id="listings-title">{{ 'availableLandListings' | translate }}</h2>
+        <p class="listing-count">{{ filteredListings().length }} {{ 'landListingsFound' | translate }}</p>
       </div>
 
       <div class="listing-filters">
@@ -20,16 +20,14 @@
           <span>{{ 'location' | translate }}</span>
           <select [value]="selectedLocation()" (change)="onLocationChange($event)">
             @for (item of locations; track $index) {
-              <option [value]="item">{{ item | translate }}</option>
+                  <option [value]="item">{{ item === 'all' ? ('allProperties' | translate) : item }}</option>
             }
           </select>
         </label>
         <label>
-          <span>{{ 'propertyType' | translate }}</span>
+          <span>{{ 'sellLandType' | translate }}</span>
           <select [value]="selectedType()" (change)="onTypeChange($event)">
             <option value="all">{{ 'allProperties' | translate }}</option>
-            <option value="villa">{{ 'typeVilla' | translate }}</option>
-            <option value="apartment">{{ 'typeApartment' | translate }}</option>
             <option value="plot">{{ 'typePlot' | translate }}</option>
           </select>
         </label>
@@ -61,14 +59,8 @@
               <p class="property-description">{{ property.descriptionKey | translate }}</p>
 
               <div class="property-facts" [attr.aria-label]="'propertyDetails' | translate">
-                @if (property.type !== 'plot') {
-                  <span><b>{{ property.beds }}</b> {{ 'bedrooms' | translate }}</span>
-                  <span><b>{{ property.baths }}</b> {{ 'bathrooms' | translate }}</span>
-                } @else {
-                  <span><b>{{ 'residential' | translate }}</b></span>
-                  <span><b>{{ 'readyToBuild' | translate }}</b></span>
-                }
-                <span><b>{{ property.area }}</b> {{ 'sqft' | translate }}</span>
+                <span><b>{{ 'sellLandUse' | translate }}:</b> {{ property.landUseKey | translate }}</span>
+                <span><b>{{ 'sellLandArea' | translate }}:</b> {{ property.area }} {{ property.areaUnitKey | translate }}</span>
               </div>
 
               <div class="property-actions">
@@ -100,12 +92,12 @@
 
   <section class="property-cta">
     <div>
-      <p class="section-kicker">{{ 'needGuidance' | translate }}</p>
-      <h2>{{ 'findRightProperty' | translate }}</h2>
-      <p>{{ 'propertyAdvisorText' | translate }}</p>
+      <p class="section-kicker">{{ 'landSellerCtaEyebrow' | translate }}</p>
+      <h2>{{ 'landSellerCtaTitle' | translate }}</h2>
+      <p>{{ 'landSellerCtaText' | translate }}</p>
     </div>
-    <a href="/contact">
-      {{ 'talkToAdvisor' | translate }}
+    <a href="/sell-property">
+      {{ 'landSellerCtaButton' | translate }}
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
     </a>
   </section>

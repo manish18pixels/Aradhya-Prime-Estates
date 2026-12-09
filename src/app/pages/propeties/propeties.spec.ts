@@ -18,4 +18,10 @@ describe('Propeties', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should link property visitors to the land-selling form', () => {
+    const link: HTMLAnchorElement | null = fixture.nativeElement.querySelector('.property-cta a');
+
+    expect(link?.getAttribute('href')).toBe('/sell-property');
+  });
 });

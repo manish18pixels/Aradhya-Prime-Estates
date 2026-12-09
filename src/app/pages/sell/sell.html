@@ -1,0 +1,209 @@
+<main class="sell-page">
+  <section class="sell-hero" aria-labelledby="sell-title">
+    <div class="sell-hero-copy">
+      <p class="eyebrow"><span></span> {{ 'sellHeroEyebrow' | translate }}</p>
+      <h1 id="sell-title">{{ 'sellHeroTitle' | translate }}</h1>
+      <p>{{ 'sellHeroText' | translate }}</p>
+    </div>
+  </section>
+
+  <section class="sell-content" aria-labelledby="listing-form-title">
+    <aside class="sell-intro">
+      <p class="section-kicker">{{ 'sellIntroEyebrow' | translate }}</p>
+      <h2>{{ 'sellIntroTitle' | translate }}</h2>
+      <p>{{ 'sellIntroText' | translate }}</p>
+      <div class="seller-promise">
+        <span class="promise-mark" aria-hidden="true">✓</span>
+        <span><strong>{{ 'sellSupportTitle' | translate }}</strong><small>{{ 'sellSupportText' | translate }}</small></span>
+      </div>
+      <div class="seller-promise">
+        <span class="promise-mark" aria-hidden="true">✓</span>
+        <span><strong>{{ 'sellShowLocationTitle' | translate }}</strong><small>{{ 'sellShowLocationText' | translate }}</small></span>
+      </div>
+    </aside>
+
+    <form class="listing-form" (submit)="onSubmit($event)">
+      <div class="form-heading">
+        <div>
+          <p class="section-kicker">{{ 'sellFormEyebrow' | translate }}</p>
+          <h2 id="listing-form-title">{{ 'sellFormTitle' | translate }}</h2>
+        </div>
+        <span class="required-note"><b>*</b> {{ 'sellRequiredNote' | translate }}</span>
+      </div>
+
+      <fieldset>
+        <legend><span>01</span> {{ 'sellContactSection' | translate }}</legend>
+        <div class="field-grid">
+          <label class="field">
+            <span>{{ 'sellFullName' | translate }} <b>*</b></span>
+            <input name="sellerName" type="text" autocomplete="name" [placeholder]="'sellFullNamePlaceholder' | translate" required>
+          </label>
+          <label class="field">
+            <span>{{ 'sellPhone' | translate }} <b>*</b></span>
+            <input name="phone" type="tel" autocomplete="tel" [placeholder]="'sellPhonePlaceholder' | translate" required>
+          </label>
+          <label class="field field-wide">
+            <span>{{ 'sellEmail' | translate }} <b>*</b></span>
+            <input name="email" type="email" autocomplete="email" [placeholder]="'sellEmailPlaceholder' | translate" required>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>02</span> {{ 'sellLandSection' | translate }}</legend>
+        <div class="field-grid">
+          <label class="field">
+            <span>{{ 'sellLandType' | translate }} <b>*</b></span>
+            <select name="landType" required>
+              <option value="" disabled selected>{{ 'sellLandTypePlaceholder' | translate }}</option>
+              <option value="residential-plot">{{ 'sellResidentialPlot' | translate }}</option>
+              <option value="agricultural">{{ 'sellAgriculturalLand' | translate }}</option>
+              <option value="commercial-plot">{{ 'sellCommercialPlot' | translate }}</option>
+              <option value="industrial">{{ 'sellIndustrialLand' | translate }}</option>
+              <option value="farm">{{ 'sellFarmLand' | translate }}</option>
+              <option value="other">{{ 'sellOther' | translate }}</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>{{ 'sellExpectedPrice' | translate }} <b>*</b></span>
+            <input name="price" type="number" min="1" step="1" [placeholder]="'sellPricePlaceholder' | translate" required>
+          </label>
+          <label class="field field-wide">
+            <span>{{ 'sellLocation' | translate }} <b>*</b></span>
+            <input name="location" type="text" autocomplete="street-address" [placeholder]="'sellLocationPlaceholder' | translate" required>
+          </label>
+          <label class="field">
+            <span>{{ 'sellLandArea' | translate }} <b>*</b></span>
+            <span class="land-size-input">
+              <input name="landArea" type="number" min="0.01" step="any" [placeholder]="'sellEnterArea' | translate" [attr.aria-label]="'sellLandArea' | translate" required>
+              <select name="areaUnit" [attr.aria-label]="'sellAreaUnit' | translate">
+                <option value="sq-ft">{{ 'sellUnitSqFt' | translate }}</option>
+                <option value="sq-yd">{{ 'sellUnitSqYd' | translate }}</option>
+                <option value="acre">{{ 'sellUnitAcres' | translate }}</option>
+                <option value="hectare">{{ 'sellUnitHectares' | translate }}</option>
+                <option value="bigha">{{ 'sellUnitBigha' | translate }}</option>
+              </select>
+            </span>
+          </label>
+          <label class="field">
+            <span>{{ 'sellLandUse' | translate }}</span>
+            <select name="landUse">
+              <option value="">{{ 'sellSelectIfKnown' | translate }}</option>
+              <option value="residential">{{ 'sellResidential' | translate }}</option>
+              <option value="agricultural">{{ 'sellAgriculturalLand' | translate }}</option>
+              <option value="commercial">{{ 'sellCommercial' | translate }}</option>
+              <option value="industrial">{{ 'sellIndustrial' | translate }}</option>
+              <option value="mixed-use">{{ 'sellMixedUse' | translate }}</option>
+              <option value="unknown">{{ 'sellNotSure' | translate }}</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>{{ 'sellRoadAccess' | translate }}</span>
+            <select name="roadAccess">
+              <option value="">{{ 'sellSelect' | translate }}</option>
+              <option value="direct">{{ 'sellDirectRoadAccess' | translate }}</option>
+              <option value="easement">{{ 'sellSharedRoadAccess' | translate }}</option>
+              <option value="none">{{ 'sellNoDirectRoadAccess' | translate }}</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>{{ 'sellBoundaryStatus' | translate }}</span>
+            <select name="boundaryStatus">
+              <option value="">{{ 'sellSelect' | translate }}</option>
+              <option value="fenced">{{ 'sellFenced' | translate }}</option>
+              <option value="marked">{{ 'sellBoundaryMarked' | translate }}</option>
+              <option value="unmarked">{{ 'sellBoundaryUnmarked' | translate }}</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>{{ 'sellPlotNumber' | translate }}</span>
+            <input name="plotNumber" type="text" [placeholder]="'sellPlotNumberPlaceholder' | translate">
+          </label>
+          <label class="field">
+            <span>{{ 'sellOwnershipStatus' | translate }}</span>
+            <select name="ownershipStatus">
+              <option value="">{{ 'sellSelectIfKnown' | translate }}</option>
+              <option value="clear-title">{{ 'sellClearTitle' | translate }}</option>
+              <option value="documents-available">{{ 'sellDocumentsAvailable' | translate }}</option>
+              <option value="in-process">{{ 'sellTransferInProcess' | translate }}</option>
+              <option value="not-sure">{{ 'sellNotSure' | translate }}</option>
+            </select>
+          </label>
+          <label class="field field-wide">
+            <span>{{ 'sellLandDescription' | translate }}</span>
+            <textarea name="description" rows="5" [placeholder]="'sellLandDescriptionPlaceholder' | translate"></textarea>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="media-fieldset">
+        <legend><span>03</span> {{ 'sellMediaSection' | translate }}</legend>
+        <p class="fieldset-hint">{{ 'sellMediaHint' | translate }}</p>
+        <div class="upload-grid">
+          <label class="upload-zone">
+            <input type="file" name="photos" accept="image/*" multiple (change)="onImagesSelected($event)" [attr.aria-label]="'sellUploadPhotos' | translate">
+            <span class="upload-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="8.5" cy="9" r="1.5"></circle><path d="m21 15-5-5L5 20"></path></svg>
+            </span>
+            <strong>{{ 'sellAddPhotos' | translate }}</strong>
+            <span>{{ 'sellChoosePhotos' | translate }}</span>
+            <small>{{ 'sellImageFormats' | translate }}</small>
+          </label>
+
+          <label class="upload-zone">
+            <input type="file" name="videos" accept="video/*" multiple (change)="onVideosSelected($event)" [attr.aria-label]="'sellUploadVideos' | translate">
+            <span class="upload-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m10 9 5 3-5 3z"></path></svg>
+            </span>
+            <strong>{{ 'sellAddVideos' | translate }}</strong>
+            <span>{{ 'sellChooseVideos' | translate }}</span>
+            <small>{{ 'sellVideoFormats' | translate }}</small>
+          </label>
+        </div>
+
+        @if (mediaError) {
+          <p class="form-message error-message" role="alert">{{ mediaError | translate }}</p>
+        }
+
+        @if (imagePreviews.length > 0) {
+          <div class="media-preview-group">
+            <h3>{{ 'sellSelectedPhotos' | translate }} <span>{{ imagePreviews.length }}</span></h3>
+            <div class="photo-previews">
+              @for (image of imagePreviews; track image.url) {
+                <figure class="photo-preview">
+                  <img [src]="image.url" [alt]="('sellPhotoPreview' | translate) + ' ' + image.name">
+                  <figcaption>{{ image.name }}</figcaption>
+                </figure>
+              }
+            </div>
+          </div>
+        }
+
+        @if (videoPreviews.length > 0) {
+          <div class="media-preview-group">
+            <h3>{{ 'sellSelectedVideos' | translate }} <span>{{ videoPreviews.length }}</span></h3>
+            <div class="video-previews">
+              @for (video of videoPreviews; track video.url) {
+                <figure class="video-preview">
+                  <video [src]="video.url" controls [attr.aria-label]="('sellVideoPreview' | translate) + ' ' + video.name"></video>
+                  <figcaption>{{ video.name }}</figcaption>
+                </figure>
+              }
+            </div>
+          </div>
+        }
+      </fieldset>
+
+      <div class="form-footer">
+        <p>{{ 'sellPrivacyNote' | translate }}</p>
+        <button type="submit">
+          {{ 'sellPrepareListing' | translate }}
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </button>
+      </div>
+      @if (submissionMessage) {
+        <p class="form-message submission-message" role="status">{{ submissionMessage | translate }}</p>
+      }
+    </form>
+  </section>
+</main>
