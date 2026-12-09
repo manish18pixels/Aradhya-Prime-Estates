@@ -31,6 +31,8 @@ export class Propeties {
   readonly selectedLocation = signal('all');
   readonly selectedType = signal('all');
 
+  locations: string[] = ['All', 'Masaurhi', 'Paliganj', 'Punpun', 'Patna', 'Gaya', 'Bodh Gaya', 'Nalanda', 'Rajgir', 'Bakhtiyarpur', 'Fatuha', 'Danapur', 'Bihta', 'Arrah', 'Buxar', 'Munger', 'Bhagalpur', 'Katihar', 'Purnia']; 
+
   readonly listings: PropertyListing[] = [
     {
       id: 'aurelia-estate',
@@ -39,7 +41,7 @@ export class Propeties {
       typeKey: 'typeVilla',
       statusKey: 'listingFeatured',
       price: '₹3.85 Cr',
-      location: 'Jaipur',
+      location: 'Masaurhi',
       addressKey: 'addressAurelia',
       beds: 4,
       baths: 4,
@@ -47,7 +49,7 @@ export class Propeties {
       descriptionKey: 'descriptionAurelia',
       image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1100&q=85',
       imageAltKey: 'altAurelia',
-      mapQuery: 'Ajmer Road, Jaipur, Rajasthan'
+      mapQuery: 'Masaurhi, Patna, Bihar'
     },
     {
       id: 'aria-residency',
@@ -56,7 +58,7 @@ export class Propeties {
       typeKey: 'typeApartment',
       statusKey: 'listingNew',
       price: '₹1.42 Cr',
-      location: 'Jaipur',
+      location: 'Paliganj',
       addressKey: 'addressAria',
       beds: 3,
       baths: 3,
@@ -64,7 +66,7 @@ export class Propeties {
       descriptionKey: 'descriptionAria',
       image: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1100&q=85',
       imageAltKey: 'altAria',
-      mapQuery: 'Vaishali Nagar, Jaipur, Rajasthan'
+      mapQuery: 'Vaishali Nagar, Paliganj, Bihar'
     },
     {
       id: 'palm-grove',
@@ -73,7 +75,7 @@ export class Propeties {
       typeKey: 'typeVilla',
       statusKey: 'listingExclusive',
       price: '₹2.65 Cr',
-      location: 'Jaipur',
+      location: 'Punpun',
       addressKey: 'addressPalm',
       beds: 4,
       baths: 4,
@@ -81,7 +83,7 @@ export class Propeties {
       descriptionKey: 'descriptionPalm',
       image: 'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1100&q=85',
       imageAltKey: 'altPalm',
-      mapQuery: 'Jagatpura, Jaipur, Rajasthan'
+      mapQuery: 'Punpun, Bihar'
     },
     {
       id: 'meadow-view',

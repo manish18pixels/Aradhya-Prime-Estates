@@ -19,10 +19,9 @@
         <label>
           <span>{{ 'location' | translate }}</span>
           <select [value]="selectedLocation()" (change)="onLocationChange($event)">
-            <option value="all">{{ 'allLocations' | translate }}</option>
-            <option value="Jaipur">Jaipur</option>
-            <option value="Delhi NCR">Delhi NCR</option>
-            <option value="Gurugram">Gurugram</option>
+            @for (item of locations; track $index) {
+              <option [value]="item">{{ item | translate }}</option>
+            }
           </select>
         </label>
         <label>
