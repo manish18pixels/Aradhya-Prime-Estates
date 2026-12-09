@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Header } from './header/header'; 
-import { Footer } from './footer/footer';
+import { Header } from './pages/header/header';
+import { Footer } from './pages/footer/footer';
 
 @Component({
   imports: [RouterOutlet, Header, Footer],
@@ -10,5 +10,5 @@ import { Footer } from './footer/footer';
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('Brick');
+  protected readonly title = signal('Aradhya Prime Estates');
 }

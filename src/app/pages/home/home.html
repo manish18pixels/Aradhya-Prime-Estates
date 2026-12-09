@@ -1,0 +1,185 @@
+<main class="home-page">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-backdrop"></div>
+    <div class="hero-content">
+      <p class="eyebrow"><span></span> {{ 'heroEyebrow' | translate }}</p>
+      <h1 id="hero-title">{{ 'heroTitle' | translate }}</h1>
+      <p class="hero-text">
+        {{ 'heroText' | translate }}
+      </p>
+
+      <form class="property-search" action="/properties">
+        <label>
+          <span>{{ 'location' | translate }}</span>
+          <select name="location" aria-label="Location">
+            <option>{{ 'allLocations' | translate }}</option>
+            <option>Jaipur</option>
+            <option>Delhi NCR</option>
+            <option>Gurugram</option>
+          </select>
+        </label>
+        <label>
+          <span>{{ 'propertyType' | translate }}</span>
+          <select name="type" aria-label="Property type">
+            <option>{{ 'allProperties' | translate }}</option>
+            <option>Apartment</option>
+            <option>Villa</option>
+            <option>Plot &amp; Land</option>
+          </select>
+        </label>
+        <label>
+          <span>{{ 'budget' | translate }}</span>
+          <select name="budget" aria-label="Budget">
+            <option>{{ 'anyBudget' | translate }}</option>
+            <option>Under ₹50 Lakhs</option>
+            <option>₹50L - ₹1 Cr</option>
+            <option>₹1 Cr &amp; above</option>
+          </select>
+        </label>
+        <button type="submit" aria-label="Search properties">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6"></circle>
+            <path d="m16 16 4 4"></path>
+          </svg>
+          <span>{{ 'search' | translate }}</span>
+        </button>
+      </form>
+    </div>
+
+    <div class="hero-badge" aria-label="Verified properties">
+      <strong>100%</strong>
+      <span>Verified<br>properties</span>
+    </div>
+  </section>
+
+  <section class="trust-strip" aria-label="Company highlights">
+    <div class="trust-inner">
+      <div class="trust-item">
+        <strong>12+</strong>
+        <span>Years of expertise</span>
+      </div>
+      <div class="trust-item">
+        <strong>850+</strong>
+        <span>Happy families</span>
+      </div>
+      <div class="trust-item">
+        <strong>240+</strong>
+        <span>Properties sold</span>
+      </div>
+      <div class="trust-item">
+        <strong>30+</strong>
+        <span>Prime locations</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="featured-section" aria-labelledby="featured-title">
+    <div class="section-heading">
+      <div>
+        <p class="section-kicker">{{ 'exclusiveListings' | translate }}</p>
+        <h2 id="featured-title">{{ 'featuredProperties' | translate }}</h2>
+      </div>
+      <a class="view-all" href="/properties">
+        {{ 'viewAll' | translate }}
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+    </div>
+
+    <div class="property-grid">
+      <article class="property-card">
+        <a class="property-image" href="/properties" aria-label="View The Aurelia Estate">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85"
+               alt="Modern luxury villa with landscaped garden">
+          <span class="status">Featured</span>
+          <button type="button" aria-label="Save The Aurelia Estate">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path></svg>
+          </button>
+        </a>
+        <div class="property-details">
+          <div class="property-meta">
+            <span>Luxury Villa</span>
+            <strong>₹3.85 Cr</strong>
+          </div>
+          <h3>The Aurelia Estate</h3>
+          <p>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-12A7 7 0 1 0 5 9c0 5.9 7 12 7 12Z"></path><circle cx="12" cy="9" r="2"></circle></svg>
+            Ajmer Road, Jaipur
+          </p>
+          <div class="amenities">
+            <span><b>4</b> Beds</span>
+            <span><b>4</b> Baths</span>
+            <span><b>3,850</b> sq ft</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="property-card">
+        <a class="property-image" href="/properties" aria-label="View Aria Residency">
+          <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=85"
+               alt="Elegant contemporary apartment interior">
+          <span class="status">New launch</span>
+          <button type="button" aria-label="Save Aria Residency">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path></svg>
+          </button>
+        </a>
+        <div class="property-details">
+          <div class="property-meta">
+            <span>Premium Apartment</span>
+            <strong>₹1.42 Cr</strong>
+          </div>
+          <h3>Aria Residency</h3>
+          <p>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-12A7 7 0 1 0 5 9c0 5.9 7 12 7 12Z"></path><circle cx="12" cy="9" r="2"></circle></svg>
+            Vaishali Nagar, Jaipur
+          </p>
+          <div class="amenities">
+            <span><b>3</b> Beds</span>
+            <span><b>3</b> Baths</span>
+            <span><b>2,180</b> sq ft</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="property-card">
+        <a class="property-image" href="/properties" aria-label="View Palm Grove Villas">
+          <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85"
+               alt="Bright luxury living room with garden view">
+          <span class="status">Exclusive</span>
+          <button type="button" aria-label="Save Palm Grove Villas">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path></svg>
+          </button>
+        </a>
+        <div class="property-details">
+          <div class="property-meta">
+            <span>Independent Villa</span>
+            <strong>₹2.65 Cr</strong>
+          </div>
+          <h3>Palm Grove Villas</h3>
+          <p>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-12A7 7 0 1 0 5 9c0 5.9 7 12 7 12Z"></path><circle cx="12" cy="9" r="2"></circle></svg>
+            Jagatpura, Jaipur
+          </p>
+          <div class="amenities">
+            <span><b>4</b> Beds</span>
+            <span><b>4</b> Baths</span>
+            <span><b>3,200</b> sq ft</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="consultation" aria-labelledby="consultation-title">
+    <div class="consultation-copy">
+      <p class="section-kicker">{{ 'personalAdvice' | translate }}</p>
+      <h2 id="consultation-title">{{ 'perfectProperty' | translate }}</h2>
+      <p>Speak with our local experts for a curated shortlist and honest market guidance.</p>
+    </div>
+    <a class="consultation-button" href="tel:+919876543210">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7.2 3h3l1.5 4-2 1.5a15 15 0 0 0 6 6l1.5-2 4 1.5v3a3 3 0 0 1-3 3A15.3 15.3 0 0 1 3 4.8a3 3 0 0 1 3-3Z"></path>
+      </svg>
+      {{ 'callBack' | translate }}
+    </a>
+  </section>
+</main>

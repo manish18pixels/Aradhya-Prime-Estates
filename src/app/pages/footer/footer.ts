@@ -1,8 +1,9 @@
 import { Component,signal } from '@angular/core';
 import { UpperCasePipe,TitleCasePipe } from '@angular/common';
+import { TranslatePipe } from '../../i18n/translate.pipe';
 
 @Component({
-  imports: [UpperCasePipe,TitleCasePipe],
+  imports: [UpperCasePipe,TitleCasePipe, TranslatePipe],
   selector: 'app-footer',
   styleUrl: './footer.css',
   templateUrl: './footer.html',

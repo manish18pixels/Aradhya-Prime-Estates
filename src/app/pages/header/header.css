@@ -128,6 +128,35 @@
   display: none;
 }
 
+.language-switch {
+  min-width: 68px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid #dde3ea;
+  border-radius: 20px;
+  background: #ffffff;
+  color: #939aa6;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.language-switch span {
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.language-switch span.active {
+  color: #b47c38;
+}
+
+.language-switch b {
+  color: #ccd2da;
+  font-size: 10px;
+}
+
 @media (max-width: 980px) {
   .header-inner {
     min-height: 72px;

@@ -1,0 +1,113 @@
+<main class="properties-page">
+  <section class="properties-hero" aria-labelledby="properties-title">
+    <div class="properties-hero-copy">
+      <p class="eyebrow"><span></span>{{ 'propertiesEyebrow' | translate }}</p>
+      <h1 id="properties-title">{{ 'propertiesTitle' | translate }}</h1>
+      <p>{{ 'propertiesIntro' | translate }}</p>
+    </div>
+  </section>
+
+  <section class="listings-section" aria-labelledby="listings-title">
+    <div class="listings-heading">
+      <div>
+        <p class="section-kicker">{{ 'curatedCollection' | translate }}</p>
+        <h2 id="listings-title">{{ 'availableProperties' | translate }}</h2>
+        <p class="listing-count">{{ filteredListings().length }} {{ 'propertiesFound' | translate }}</p>
+      </div>
+
+      <div class="listing-filters">
+        <label>
+          <span>{{ 'location' | translate }}</span>
+          <select [value]="selectedLocation()" (change)="onLocationChange($event)">
+            <option value="all">{{ 'allLocations' | translate }}</option>
+            <option value="Jaipur">Jaipur</option>
+            <option value="Delhi NCR">Delhi NCR</option>
+            <option value="Gurugram">Gurugram</option>
+          </select>
+        </label>
+        <label>
+          <span>{{ 'propertyType' | translate }}</span>
+          <select [value]="selectedType()" (change)="onTypeChange($event)">
+            <option value="all">{{ 'allProperties' | translate }}</option>
+            <option value="villa">{{ 'typeVilla' | translate }}</option>
+            <option value="apartment">{{ 'typeApartment' | translate }}</option>
+            <option value="plot">{{ 'typePlot' | translate }}</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    @if (filteredListings().length > 0) {
+      <div class="property-grid">
+        @for (property of filteredListings(); track property.id) {
+          <article class="property-card">
+            <div class="property-image">
+              <img [src]="property.image" [alt]="property.imageAltKey | translate" loading="lazy">
+              <span class="status">{{ property.statusKey | translate }}</span>
+              <span class="property-type">{{ property.typeKey | translate }}</span>
+            </div>
+
+            <div class="property-details">
+              <div class="property-heading">
+                <h3>{{ property.titleKey | translate }}</h3>
+                <strong>{{ property.price }}</strong>
+              </div>
+              <p class="location-line">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 21s7-6.1 7-12A7 7 0 1 0 5 9c0 5.9 7 12 7 12Z"></path>
+                  <circle cx="12" cy="9" r="2.3"></circle>
+                </svg>
+                {{ property.addressKey | translate }}
+              </p>
+              <p class="property-description">{{ property.descriptionKey | translate }}</p>
+
+              <div class="property-facts" [attr.aria-label]="'propertyDetails' | translate">
+                @if (property.type !== 'plot') {
+                  <span><b>{{ property.beds }}</b> {{ 'bedrooms' | translate }}</span>
+                  <span><b>{{ property.baths }}</b> {{ 'bathrooms' | translate }}</span>
+                } @else {
+                  <span><b>{{ 'residential' | translate }}</b></span>
+                  <span><b>{{ 'readyToBuild' | translate }}</b></span>
+                }
+                <span><b>{{ property.area }}</b> {{ 'sqft' | translate }}</span>
+              </div>
+
+              <div class="property-actions">
+                <a class="details-button" [href]="'/contact?property=' + property.id">
+                  {{ 'enquireProperty' | translate }}
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                </a>
+                <a class="map-button" [href]="mapUrl(property.mapQuery)" target="_blank" rel="noopener"
+                   [attr.aria-label]="'viewLocation' | translate">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 21s7-6.1 7-12A7 7 0 1 0 5 9c0 5.9 7 12 7 12Z"></path>
+                    <circle cx="12" cy="9" r="2.3"></circle>
+                  </svg>
+                  {{ 'viewLocation' | translate }}
+                </a>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    } @else {
+      <div class="empty-state">
+        <h3>{{ 'noPropertiesTitle' | translate }}</h3>
+        <p>{{ 'noPropertiesText' | translate }}</p>
+      </div>
+    }
+    <p class="listing-disclaimer">{{ 'listingDisclaimer' | translate }}</p>
+  </section>
+
+  <section class="property-cta">
+    <div>
+      <p class="section-kicker">{{ 'needGuidance' | translate }}</p>
+      <h2>{{ 'findRightProperty' | translate }}</h2>
+      <p>{{ 'propertyAdvisorText' | translate }}</p>
+    </div>
+    <a href="/contact">
+      {{ 'talkToAdvisor' | translate }}
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+    </a>
+  </section>
+</main>
