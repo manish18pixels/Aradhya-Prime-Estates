@@ -115,7 +115,7 @@ export class Propeties {
       areaUnitKey: 'sqft',
       landUseKey: 'sellResidential',
       descriptionKey: 'landDescriptionGaya',
-      image: 'https://images.unsplash.com/photo-1499529112087-3cb3b73cec99?auto=format&fit=crop&w=1100&q=85',
+      image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1100&q=85',
       imageAltKey: 'landAltGaya',
       mapQuery: 'Gaya, Bihar'
     },
