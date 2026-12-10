@@ -713,7 +713,14 @@
 
 @media (max-width: 680px) {
   .hero {
-    min-height: 620px;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1200 / 1060;
+  }
+
+  .land-slide-image {
+    object-fit: contain;
+    object-position: center;
   }
 
   .hero-content {
