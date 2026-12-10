@@ -62,7 +62,7 @@ export class Home implements OnInit, OnDestroy {
     this.stopLandCarousel();
     this.carouselTimer = setInterval(() => {
       this.activeLandSlide.update((index) => (index + 1) % this.landSlides.length);
-    }, 4000);
+    }, 3000);
   }
 
   private stopLandCarousel(): void {
