@@ -12,23 +12,23 @@
         <small>{{ 'consultant' | translate }}</small>
       </span>
     </a>
-
-    <!-- <input class="nav-toggle" id="nav-toggle" type="checkbox" aria-label="Toggle navigation">
+    <input class="nav-toggle" id="nav-toggle" type="checkbox" aria-label="Toggle navigation">
     <label class="nav-button" for="nav-toggle" aria-hidden="true">
       <span></span>
       <span></span>
       <span></span>
-    </label> -->
-
+    </label>
     <nav class="main-nav" aria-label="Main navigation">
-      <a [routerLink]="['/']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ 'home' | translate }}</a>
+      <a [routerLink]="['/']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ 'home' |
+        translate }}</a>
       <a [routerLink]="['/properties']" routerLinkActive="active">{{ 'properties' | translate }}</a>
-      <a [routerLink] = "['/sell-property']" routerLinkActive="active">{{ 'sell' | translate }}</a>
+      <a [routerLink]="['/sell-property']" routerLinkActive="active">{{ 'sell' | translate }}</a>
       <a [routerLink]="['/about-us']" routerLinkActive="active">{{ 'about' | translate }}</a>
       <a [routerLink]="['/contact']" routerLinkActive="active">{{ 'contact' | translate }}</a>
     </nav>
 
-    <button class="language-switch" type="button" (click)="translations.toggleLanguage()" [attr.aria-label]="translations.language() === 'en' ? 'Switch to Hindi' : 'Switch to English'">
+    <button class="language-switch" type="button" (click)="translations.toggleLanguage()"
+      [attr.aria-label]="translations.language() === 'en' ? 'Switch to Hindi' : 'Switch to English'">
       <span [class.active]="translations.language() === 'en'">EN</span>
       <b>/</b>
       <span [class.active]="translations.language() === 'hi'">हि</span>
@@ -36,7 +36,8 @@
 
     <a class="contact-button" href="tel:+91123456789">
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M7.2 3h3l1.5 4-2 1.5a15 15 0 0 0 6 6l1.5-2 4 1.5v3a3 3 0 0 1-3 3A15.3 15.3 0 0 1 3 4.8a3 3 0 0 1 3-3Z"></path>
+        <path d="M7.2 3h3l1.5 4-2 1.5a15 15 0 0 0 6 6l1.5-2 4 1.5v3a3 3 0 0 1-3 3A15.3 15.3 0 0 1 3 4.8a3 3 0 0 1 3-3Z">
+        </path>
       </svg>
       <span>+91 12345 6789</span>
     </a>
