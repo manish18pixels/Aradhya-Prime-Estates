@@ -71,34 +71,36 @@
     </div>
 
     <div class="property-grid">
+      @for (feature of featuredProperties(); track feature) {
       <article class="property-card">
         <a class="property-image" href="/properties" aria-label="View The Aurelia Estate">
-          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85"
+          <img [src]="feature.image"
                alt="Modern luxury villa with landscaped garden">
-          <span class="status">Featured</span>
+          <span class="status">{{feature.status}}</span>
           <button type="button" aria-label="Save The Aurelia Estate">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path></svg>
           </button>
         </a>
         <div class="property-details">
           <div class="property-meta">
-            <span>Luxury Villa</span>
-            <strong>₹3.85 Cr</strong>
+            <span>{{feature.propertyType}}</span>
+            <strong>{{feature.price}}</strong>
           </div>
-          <h3>The Aurelia Estate</h3>
           <p>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-12A7 7 0 1 0 5 9c0 5.9 7 12 7 12Z"></path><circle cx="12" cy="9" r="2"></circle></svg>
-            Ajmer Road, Jaipur
+            {{feature.location}}
           </p>
           <div class="amenities">
-            <span><b>4</b> Beds</span>
-            <span><b>4</b> Baths</span>
-            <span><b>3,850</b> sq ft</span>
+            <!-- <span><b>4</b> Beds</span>
+            <span><b>4</b> Baths</span> -->
+            <span>{{feature.area}}</span>
           </div>
         </div>
       </article>
 
-      <article class="property-card">
+      }
+
+      <!-- <article class="property-card">
         <a class="property-image" href="/properties" aria-label="View Aria Residency">
           <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=85"
                alt="Elegant contemporary apartment interior">
@@ -150,7 +152,7 @@
             <span><b>3,200</b> sq ft</span>
           </div>
         </div>
-      </article>
+      </article> -->
     </div>
   </section>
 

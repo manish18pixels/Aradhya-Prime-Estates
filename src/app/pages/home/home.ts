@@ -29,6 +29,33 @@ export class Home implements OnInit, OnDestroy {
       image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=90',
     },
   ];
+
+  readonly featuredProperties = signal([
+    {
+      image:'/featured_land-1.png',
+      status:'For Sale',
+      propertyType:'Residential',
+      price:'1Cr',
+      location:'main road, Patna, Bihar',
+      area:'2,500 sq ft',
+    },
+    {
+      image:'/feature_image-2.png',
+      status:'For Sale',
+      propertyType:'Commercial',
+      price:'26 Lakhs',
+      location:'Maharajchak, Patna, Bihar',
+      area:'5,000 sq ft',
+    },
+    {
+      image:'/feature_image-3.png',
+      status:'For Sale',
+      propertyType:'Residential',
+      price:'1.5Cr',
+      location:'Boring road, Patna, Bihar',
+      area:'3,000 sq ft',
+    },
+  ]);
   activeLandSlide = signal(0);
   isLandCarouselPaused = signal(false);
   private carouselTimer: ReturnType<typeof setInterval> | undefined;
