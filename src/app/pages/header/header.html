@@ -12,19 +12,19 @@
         <small>{{ 'consultant' | translate }}</small>
       </span>
     </a>
-    <input class="nav-toggle" id="nav-toggle" type="checkbox" aria-label="Toggle navigation">
+    <input #navToggle class="nav-toggle" id="nav-toggle" type="checkbox" aria-label="Toggle navigation">
     <label class="nav-button" for="nav-toggle" aria-hidden="true">
       <span></span>
       <span></span>
       <span></span>
     </label>
     <nav class="main-nav" aria-label="Main navigation">
-      <a [routerLink]="['/']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ 'home' |
+      <a [routerLink]="['/']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click) = "navToggle.checked = false">{{ 'home' |
         translate }}</a>
-      <a [routerLink]="['/properties']" routerLinkActive="active">{{ 'properties' | translate }}</a>
-      <a [routerLink]="['/sell-property']" routerLinkActive="active">{{ 'sell' | translate }}</a>
-      <a [routerLink]="['/about-us']" routerLinkActive="active">{{ 'about' | translate }}</a>
-      <a [routerLink]="['/contact']" routerLinkActive="active">{{ 'contact' | translate }}</a>
+      <a [routerLink]="['/properties']" routerLinkActive="active" (click)="navToggle.checked = false">{{ 'properties' | translate }}</a>
+      <a [routerLink]="['/sell-property']" routerLinkActive="active" (click)="navToggle.checked = false">{{ 'sell' | translate }}</a>
+      <a [routerLink]="['/about-us']" routerLinkActive="active" (click)="navToggle.checked = false">{{ 'about' | translate }}</a>
+      <a [routerLink]="['/contact']" routerLinkActive="active" (click)="navToggle.checked = false">{{ 'contact' | translate }}</a>
     </nav>
 
     <button class="language-switch" type="button" (click)="translations.toggleLanguage()"
