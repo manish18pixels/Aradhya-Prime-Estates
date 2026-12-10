@@ -1,50 +1,41 @@
 <main class="home-page">
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-backdrop"></div>
-    <div class="hero-content">
-      <p class="eyebrow"><span></span> {{ 'heroEyebrow' | translate }}</p>
-      <h1 id="hero-title">{{ 'heroTitle' | translate }}</h1>
-      <p class="hero-text">
-        {{ 'heroText' | translate }}
-      </p>
+    <div class="hero-backdrop">
+      <section class="land-carousel" role="region" aria-roledescription="carousel" aria-label="Land for sale">
+        @for (slide of landSlides; track slide.title; let i = $index) {
+          <article
+            class="land-slide"
+            [class.is-active]="i === activeLandSlide()"
+            [class.is-before]="i === (activeLandSlide() + landSlides.length - 1) % landSlides.length"
+            [attr.aria-hidden]="i !== activeLandSlide()"
+            [attr.inert]="i !== activeLandSlide() ? '' : null"
+          >
+            <img class="land-slide-image" [src]="slide.image" alt="" [attr.fetchpriority]="i === 0 ? 'high' : 'auto'">
+            <!-- <div class="land-slide-shade"></div> -->
+            <div class="land-slide-content">
+              <div class="land-slide-copy">
+                
+              </div>
+            </div>
+          </article>
+        }
 
-      <form class="property-search" action="/properties">
-        <label>
-          <span>{{ 'location' | translate }}</span>
-          <select name="location" aria-label="Location">
-            <option>{{ 'allLocations' | translate }}</option>
-            <option>Jaipur</option>
-            <option>Delhi NCR</option>
-            <option>Gurugram</option>
-          </select>
-        </label>
-        <label>
-          <span>{{ 'propertyType' | translate }}</span>
-          <select name="type" aria-label="Property type">
-            <option>{{ 'allProperties' | translate }}</option>
-            <option>Apartment</option>
-            <option>Villa</option>
-            <option>Plot &amp; Land</option>
-          </select>
-        </label>
-        <label>
-          <span>{{ 'budget' | translate }}</span>
-          <select name="budget" aria-label="Budget">
-            <option>{{ 'anyBudget' | translate }}</option>
-            <option>Under ₹50 Lakhs</option>
-            <option>₹50L - ₹1 Cr</option>
-            <option>₹1 Cr &amp; above</option>
-          </select>
-        </label>
-        <button type="submit" aria-label="Search properties">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="11" cy="11" r="6"></circle>
-            <path d="m16 16 4 4"></path>
-          </svg>
-          <span>{{ 'search' | translate }}</span>
-        </button>
-      </form>
+        <div class="land-carousel-controls">
+          <div class="carousel-indicators" role="group" aria-label="Choose a land listing">
+            @for (slide of landSlides; track slide.title; let i = $index) {
+              <button
+                type="button"
+                [class.is-active]="i === activeLandSlide()"
+                [attr.aria-label]="'Show slide ' + (i + 1)"
+                [attr.aria-current]="i === activeLandSlide() ? 'true' : null"
+                (click)="showLandSlide(i)"
+              ></button>
+            }
+          </div>
+        </div>
+      </section>
     </div>
+    
 
     <div class="hero-badge" aria-label="Verified properties">
       <strong>100%</strong>
